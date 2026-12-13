@@ -26,17 +26,7 @@ Download **`scanpro-ai.apk`** (the ScanPro build) from the **Releases** section 
 
 > Note: scanning, OCR and PDF features work without any API key. Only the AI assistant features need a Gemini API key.
 
-## 🛠️ Build from source
 
-**Prerequisites:** [Android Studio](https://developer.android.com/studio)
-
-1. Clone this repository and open the project folder in Android Studio.
-2. Let Gradle sync and fix any import incompatibilities.
-3. (Optional, for AI features) Create a `.env` file in the project root and set your key — see `.env.example`:
-   ```
-   GEMINI_API_KEY=your_key_here
-   ```
-4. Run the app on an emulator or a physical device.
 
 ## 👨‍💻 Developer
 
