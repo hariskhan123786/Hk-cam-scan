@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata, subscription tier, and cloud storage quota.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO"], "description": "Subscription plan tier." },
+        "storageUsedBytes": { "type": "integer", "description": "Cloud-synced bytes used." },
+        "storageLimitBytes": { "type": "integer", "description": "Cloud storage quota in bytes." },
+        "scanCount": { "type": "integer", "description": "Total scanned documents count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "email", "planTier", "storageUsedBytes", "storageLimitBytes", "scanCount", "createdAt", "updatedAt"]
+    },
+    "ScanFolder": {
+      "title": "ScanFolder",
+      "description": "User-created folder for organizing scanned documents and PDFs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Folder name." },
+        "colorHex": { "type": "string", "description": "Hex accent color." },
+        "iconName": { "type": "string", "description": "Material icon identifier." },
+        "documentCount": { "type": "integer", "description": "Cached document count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "colorHex", "iconName", "documentCount", "createdAt", "updatedAt"]
+    },
+    "ScanDocument": {
+      "title": "ScanDocument",
+      "description": "Scanned or imported PDF/image document metadata, OCR text, tags, and sharing state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Document title." },
+        "folderId": { "type": "string", "description": "Assigned folder ID or empty string." },
+        "docType": { "type": "string", "enum": ["SCAN", "PDF", "IMPORTED"], "description": "Document origin type." },
+        "pageCount": { "type": "integer", "description": "Total page count." },
+        "fileSizeBytes": { "type": "integer", "description": "Total file size in bytes." },
+        "ocrText": { "type": "string", "description": "Extracted OCR text content." },
+        "detectedLanguage": { "type": "string", "description": "Detected document language." },
+        "tags": { "type": "array", "description": "Document tags list." },
+        "favorite": { "type": "boolean", "description": "Whether document is starred as favorite." },
+        "trashed": { "type": "boolean", "description": "Whether document is in trash." },
+        "offlineCached": { "type": "boolean", "description": "Whether document files are available offline." },
+        "thumbnailBase64": { "type": "string", "description": "Compact JPEG thumbnail encoded as Base64 for cross-device preview." },
+        "localPdfPath": { "type": "string", "description": "Device-local PDF path." },
+        "localPagePaths": { "type": "array", "description": "Ordered device-local page image paths." },
+        "shareEnabled": { "type": "boolean", "description": "Whether cloud share link is active." },
+        "sharePermission": { "type": "string", "enum": ["PRIVATE", "VIEW", "COMMENT"], "description": "Share permission level." },
+        "shareToken": { "type": "string", "description": "Unique share link token." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "folderId", "docType", "pageCount", "fileSizeBytes", "ocrText", "detectedLanguage", "tags", "favorite", "trashed", "offlineCached", "thumbnailBase64", "localPdfPath", "localPagePaths", "shareEnabled", "sharePermission", "shareToken", "createdAt", "updatedAt"]
+    },
+    "DocumentHistoryEntry": {
+      "title": "DocumentHistoryEntry",
+      "description": "Audit log entry for document edits, OCR runs, exports, and AI actions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "action": { "type": "string", "description": "Action label." },
+        "details": { "type": "string", "description": "Action description." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Event timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "action", "details", "createdAt"]
+    },
+    "AiSessionSummary": {
+      "title": "AiSessionSummary",
+      "description": "Saved Gemini AI document assistant prompt and generated response.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "documentId": { "type": "string", "description": "Related document ID or empty string." },
+        "documentTitle": { "type": "string", "description": "Related document title." },
+        "taskType": { "type": "string", "description": "AI task category." },
+        "prompt": { "type": "string", "description": "User prompt or task instructions." },
+        "response": { "type": "string", "description": "Gemini generated response." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "documentId", "documentTitle", "taskType", "prompt", "response", "createdAt"]
+    },
+    "SharedLink": {
+      "title": "SharedLink",
+      "description": "Cloud-shared document access link with explicit permissions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "documentId": { "type": "string", "description": "Shared document ID." },
+        "title": { "type": "string", "description": "Shared document title." },
+        "ocrText": { "type": "string", "description": "Shared document text preview." },
+        "permission": { "type": "string", "enum": ["VIEW", "COMMENT"], "description": "Share access permission." },
+        "active": { "type": "boolean", "description": "Whether the share link is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "documentId", "title", "ocrText", "permission", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, plan tier, and storage quota."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/ScanFolder" },
+      "description": "User document folders."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/ScanDocument" },
+      "description": "User scanned and imported documents."
+    },
+    "/users/{userId}/documents/{docId}/history/{eventId}": {
+      "schema": { "$ref": "#/entities/DocumentHistoryEntry" },
+      "description": "Document edit and processing history."
+    },
+    "/users/{userId}/ai_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AiSessionSummary" },
+      "description": "Saved AI assistant analyses and Q&A."
+    },
+    "/shared_links/{shareToken}": {
+      "schema": { "$ref": "#/entities/SharedLink" },
+      "description": "Shareable cloud document links."
+    }
+  }
+}

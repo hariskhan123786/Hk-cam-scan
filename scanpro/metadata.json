@@ -1,0 +1,6 @@
+{
+  "name": "HK CamScan",
+  "description": "AI-powered document scanner, OCR text extractor, PDF toolkit, and cloud-synced document workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
